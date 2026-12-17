@@ -1,0 +1,10 @@
+{
+  "name": "prompter-remote",
+  "private": true,
+  "type": "module",
+  "description": "Control page on the Mac and LAN link for Prompter on the iPad. No dependencies.",
+  "scripts": {
+    "start": "node server.mjs --open",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

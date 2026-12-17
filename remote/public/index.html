@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompter remote</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Prompter remote</h1>
+    <p id="link" class="link" data-state="waiting" role="status" aria-live="polite">Connecting to the remote…</p>
+  </header>
+
+  <section id="requests" class="requests" hidden aria-live="polite"></section>
+
+  <main class="layout">
+    <section class="script" aria-label="Script">
+      <div class="tabs" role="tablist">
+        <button id="tab-live" class="tab" role="tab" aria-selected="true" aria-controls="live">Live</button>
+        <button id="tab-edit" class="tab" role="tab" aria-selected="false" aria-controls="edit">Edit</button>
+        <button id="tab-canvas" class="tab" role="tab" aria-selected="false" aria-controls="canvas">Canvas</button>
+        <span id="words" class="muted"></span>
+      </div>
+      <div id="live" class="live" role="tabpanel" aria-label="The script as it runs on the iPad. Click a line to move the iPad there."></div>
+      <div id="edit" class="edit" role="tabpanel" hidden>
+        <textarea id="draft" spellcheck="true" placeholder="Paste your script here, or open a .txt or .md file."></textarea>
+        <div class="edit-actions">
+          <label class="button">Open a file<input id="file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden></label>
+          <span id="file-note" class="muted"></span>
+          <button id="load" class="button primary">Load on iPad</button>
+        </div>
+      </div>
+      <div id="canvas" class="canvas" role="tabpanel" hidden>
+        <p class="canvas-help muted">The iPad’s screen as you see it in the glass. Drag the box’s edges to place the text, and drag the yellow reading line to your camera. The iPad follows as you drag.</p>
+        <div class="canvas-stage">
+          <div class="canvas-screen" hidden>
+            <div class="canvas-box">
+              <div class="canvas-reading" data-drag="line" role="slider" tabindex="0" aria-label="Reading line" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100">
+                <span class="canvas-line"></span>
+              </div>
+              <div class="canvas-edge" data-drag="top" role="slider" tabindex="0" aria-label="Top edge" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"></div>
+              <div class="canvas-edge" data-drag="bottom" role="slider" tabindex="0" aria-label="Bottom edge" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"></div>
+              <div class="canvas-edge" data-drag="left" role="slider" tabindex="0" aria-label="Left edge" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100"></div>
+              <div class="canvas-edge" data-drag="right" role="slider" tabindex="0" aria-label="Right edge" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <p class="canvas-empty muted"></p>
+        </div>
+        <div class="canvas-actions">
+          <span class="canvas-readout muted" aria-live="polite"></span>
+          <button class="canvas-reset button">Reset to full screen</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="controls" aria-label="Controls">
+      <div class="transport">
+        <button id="top" class="button" title="Back to the top">Top</button>
+        <button id="up" class="button" title="Back a line (↑)" aria-label="Back a line">↑</button>
+        <button id="play" class="button play" title="Play or pause (space)">Play</button>
+        <button id="down" class="button" title="Forward a line (↓)" aria-label="Forward a line">↓</button>
+      </div>
+
+      <div class="group">
+        <span class="label">Speed</span>
+        <div class="stepper">
+          <button id="slower" class="button" aria-label="Slower">−</button>
+          <output id="speed">–</output>
+          <button id="faster" class="button" aria-label="Faster">+</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="label">Scrolling</span>
+        <div id="mode" class="segmented">
+          <button class="button" data-value="speech">Voice</button>
+          <button class="button" data-value="fixed">Fixed speed</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="label">Text size</span>
+        <div class="stepper">
+          <button id="smaller" class="button" aria-label="Smaller text">−</button>
+          <output id="size">–</output>
+          <button id="bigger" class="button" aria-label="Bigger text">+</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="label">Alignment</span>
+        <div id="align" class="segmented">
+          <button class="button" data-value="left">Left</button>
+          <button class="button" data-value="center">Center</button>
+          <button class="button" data-value="right">Right</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="label">Glass</span>
+        <label class="check"><input id="flipH" type="checkbox"> Flip left to right</label>
+        <label class="check"><input id="flipV" type="checkbox"> Flip upside down</label>
+      </div>
+
+      <p class="keys muted">Space plays and pauses. ↑ and ↓ move a line. − and + change the speed.</p>
+      <p id="message" class="message" role="alert"></p>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+build/
+DerivedData/
+Core/.build/
+Core/Tests/PrompterCoreTests/main.swift
+mac/.build/
+mac/Tests/RemoteHostTests/main.swift

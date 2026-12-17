@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Merged with the generated Info.plist. Xcode has no INFOPLIST_KEY_ setting for this array. -->
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_prompter._tcp</string>
+	</array>
+</dict>
+</plist>
